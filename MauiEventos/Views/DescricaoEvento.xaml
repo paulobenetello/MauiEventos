@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiEventos.Views.DescricaoEvento"
+             Title="DescricaoEvento"
+             NavigationPage.HasNavigationBar="False">
+    <VerticalStackLayout VerticalOptions="Center"
+                         Padding="10">
+        <Label 
+            Text="Relatório do Evento"
+            FontSize="40"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"/>
+
+        <Frame BackgroundColor="{StaticResource Gray100}">
+            <VerticalStackLayout>
+                <Label Text="{Binding NmEvento, StringFormat='Nome do Evento: {0}'}"
+                       FontSize="15"/>
+                <Label Text="{Binding DtInicio, StringFormat='Data de Inicio: {0:dd/MM/yyyy}'}"
+                       FontSize="15"/>
+                <Label Text="{Binding DtTermino, StringFormat='Data de Termíno: {0:dd/MM/yyyy}'}"
+                       FontSize="15"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray100}">
+            <VerticalStackLayout>
+                <Label Text="{Binding Duracao.Days, StringFormat='Duração {0} dias'}"
+                       FontSize="15"/>
+                <Label Text="{Binding CustoDias, StringFormat='Custo pela Duração: {0:c}'}"
+                       FontSize="15"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray100}">
+            <VerticalStackLayout>
+                <Label Text="{Binding LcEvento.NomeLocal, StringFormat='Local do Evento: {0}'}"
+                       FontSize="15"/>
+                <Label Text="{Binding LcEvento.PrecoLocal, StringFormat='Preço do Local: {0:c}'}"
+                       FontSize="15"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray100}">
+            <VerticalStackLayout>
+                <Label Text="{Binding QtdParticipantes, StringFormat='Participantes: {0}'}"
+                       FontSize="15"/>
+                <Label Text="{Binding CtParticipante, StringFormat='Custo por Participante: {0:c}'}"
+                       FontSize="15"/>
+                <Label Text="{Binding CustoParticipantes, StringFormat='Custo pelos participantes: {0:c}'}"
+                       FontSize="15"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame BackgroundColor="{StaticResource Gray300}">
+            <VerticalStackLayout>
+                <Label Text="{Binding CustoTotal, StringFormat='Custo Total do Evento: {0:c}'}"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+    </VerticalStackLayout>
+</ContentPage>
